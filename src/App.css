@@ -135,7 +135,7 @@
 /* Centered heading text - sits on top of everything */
 .hero-content {
     position: absolute;
-    top: 8vw;
+    top: 14vw;
     left: 50%;
     transform: translateX(-50%);
     text-align: center;
@@ -522,11 +522,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 5vh 15vw 0 15vw;
+    padding: 0 15vw 15vh 15vw;
 }
 
 .typewriter-text {
-    font-size: 5.5vw;
+    font-size: 4.8vw;
     font-family: 'Outfit', sans-serif;
     font-weight: 500;
     line-height: 1.3;
@@ -566,3 +566,449 @@
         align-items: flex-end;
     }
 }
+
+/* ============================== */
+/* BENTO STAT GRID */
+/* ============================== */
+.bento-section {
+  width: 100%;
+  background-color: #0d0d10;
+  padding: 80px 0 120px 0;
+  margin-top: -35vh; /* Pulls the grid up to be closer to the writing */
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+}
+
+.bento-container {
+  max-width: 1040px;
+  width: 100%;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.bento-column {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.offset-col {
+  margin-top: 112px;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 26px;
+  padding: 36px;
+  min-height: 320px;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.veil-left {
+  background: linear-gradient(100deg, rgb(13, 13, 16) 0%, rgba(13, 13, 16, 0.8) 30%, transparent 80%);
+}
+
+.veil-right {
+  background: linear-gradient(-100deg, rgb(13, 13, 16) 0%, rgba(13, 13, 16, 0.8) 30%, transparent 80%);
+}
+
+.card-inner-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.card-top-pill {
+  background: #1A1A1A;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 16px 6px 6px;
+  gap: 10px;
+  align-self: flex-start;
+}
+
+.card-top-pill.right {
+  align-self: flex-end;
+  padding: 8px 16px;
+  background: #1A1A1A;
+}
+
+.icon-circle {
+  width: 24px;
+  height: 24px;
+  background: #FFFFFF;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pill-text {
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.pill-icon {
+  font-size: 16px;
+}
+
+.pill-indicator {
+  color: #4CAF50;
+  font-size: 14px;
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+.card-top-avatar {
+  align-self: flex-start;
+}
+
+.avatar-stack {
+  display: flex;
+  align-items: center;
+}
+
+.avatar-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  margin-left: -12px;
+  position: relative;
+}
+
+.avatar-circle:first-child {
+  margin-left: 0;
+  z-index: 4;
+}
+.avatar-circle:nth-child(2) { z-index: 3; }
+.avatar-circle:nth-child(3) { z-index: 2; }
+.avatar-circle:nth-child(4) { z-index: 1; }
+
+.rocket-avatar {
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  border: none;
+}
+
+.card-top-badge {
+  align-self: flex-end;
+}
+
+.ring-badge {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1A1A1A;
+  border-radius: 50%;
+}
+
+.ring-progress {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 40px;
+  height: 40px;
+}
+
+.card-content {
+  margin-top: 60px;
+}
+
+.stat-text {
+  color: #FFFFFF;
+  font-size: clamp(48px, 6vw, 80px);
+  font-weight: 600;
+  line-height: 1.1;
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.desc-text {
+  color: #999999;
+  font-size: 17px;
+  line-height: 1.5;
+  margin-top: 12px;
+  max-width: 320px;
+}
+
+@media (max-width: 768px) {
+  .bento-container {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .bento-column {
+    gap: 24px;
+  }
+  .offset-col {
+    margin-top: 0;
+  }
+  .stat-card {
+    min-height: 280px;
+    padding: 24px;
+  }
+}
+
+/* ============================== */
+/* STAGES SECTION */
+/* ============================== */
+.stages-section {
+  width: 100%;
+  background-color: #0d0d10;
+  padding: 120px 0;
+  position: relative;
+  z-index: 10;
+}
+
+.stages-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 4vw;
+  display: flex;
+  flex-direction: column;
+  gap: 30vh; /* Spacing between stages */
+}
+
+.stage-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5vw;
+}
+
+.stage-left {
+  flex: 1;
+  max-width: 400px;
+}
+
+.stage-text-block h2 {
+  font-size: clamp(32px, 4vw, 48px);
+  color: #fff;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  margin-bottom: 24px;
+  letter-spacing: -0.02em;
+}
+
+.stage-text-block p {
+  color: #888;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.stage-text-block .highlight-desc {
+  font-size: 15px;
+}
+
+.stage-text-block .highlight-desc strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.stage-right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+}
+
+.stage-card-wrapper {
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 16 / 10;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Mock UI styles */
+.mock-ui {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+
+.mock-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mock-logo {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: #fff;
+}
+
+.mock-links {
+  display: flex;
+  gap: 12px;
+}
+
+.mock-dot {
+  width: 40px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+.mock-btn {
+  width: 60px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+}
+
+.mock-hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.mock-hero h3 {
+  color: #fff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: 30px;
+}
+
+/* Seed UI specifics */
+.mock-ui-seed .mock-btn {
+  background: #C4F035; /* Neon green button */
+}
+
+.mock-coin-wrapper {
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.mock-coin {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF9800, #F44336);
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.5), 0 10px 30px rgba(255, 152, 0, 0.4);
+  position: relative;
+  border: 2px solid rgba(255,255,255,0.2);
+}
+
+.mock-coin::after {
+  content: '';
+  position: absolute;
+  top: 15%; left: 15%; right: 15%; bottom: 15%;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 50%;
+}
+
+/* Series A UI specifics */
+.mock-ui-series-a .mock-logo {
+  color: #fff;
+}
+.mock-ui-series-a .mock-btn {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.mock-hero-series {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.mock-hero-series h3 {
+  color: #fff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: 30px;
+}
+
+.mock-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  height: 120px;
+  width: 80%;
+  justify-content: center;
+}
+
+.mock-bar {
+  width: 40px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 8px 8px 0 0;
+  position: relative;
+}
+
+.mock-bar.b1 { height: 20%; }
+.mock-bar.b2 { height: 40%; }
+.mock-bar.b3 { height: 60%; }
+.mock-bar.b4 { height: 80%; }
+.mock-bar.b5 { height: 100%; }
+
+.mock-ball {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #9C27B0, #673AB7);
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+/* Mobile responsive */
+@media (max-width: 900px) {
+  .stage-row {
+    flex-direction: column;
+    gap: 40px;
+  }
+  .stage-left {
+    max-width: 100%;
+  }
+  .stage-right {
+    justify-content: center;
+  }
+}
+

@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform, useScroll } from 'framer-motion';
 import FloatingElement from './components/FloatingElement';
 import ScrollTypewriterSection from './ScrollTypewriterSection';
+import StatBentoGrid from './components/StatBentoGrid';
+import StagesSection from './components/StagesSection';
 import './App.css';
 
 function App() {
@@ -248,9 +250,11 @@ function App() {
       {/* Scroll Typewriter Section */}
       <ScrollTypewriterSection />
 
-      {/* Extra blank space for the lower landing page area */}
-      <section style={{ height: '50vh', width: '100%' }}>
-      </section>
+      {/* Stat Bento Grid */}
+      <StatBentoGrid />
+
+      {/* Stages Section */}
+      <StagesSection />
     </div>
   );
 }
