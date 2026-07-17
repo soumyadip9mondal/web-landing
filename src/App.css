@@ -605,7 +605,7 @@
   border: 1px solid rgba(255, 255, 255, 0.10);
   border-radius: 26px;
   padding: 36px;
-  min-height: 320px;
+  min-height: 370px;
   position: relative;
   overflow: hidden;
 }
@@ -768,7 +768,7 @@
     margin-top: 0;
   }
   .stat-card {
-    min-height: 280px;
+    min-height: 320px;
     padding: 24px;
   }
 }
@@ -831,13 +831,14 @@
   margin-right: calc(50% - 50vw); /* Pull to right edge of viewport */
   display: flex;
   justify-content: flex-end;
+  align-items: center; /* Center the cards container vertically */
 }
 
 .sticky-cards-container {
   position: relative;
   width: 100%;
-  max-width: 750px;
-  height: 100%;
+  max-width: 780px;
+  aspect-ratio: 16 / 8;
 }
 
 .stage-text-block h2 {
@@ -867,15 +868,15 @@
 
 .stage-card-wrapper {
   width: 100%;
-  max-width: 700px;
-  aspect-ratio: 16 / 9;
+  max-width: 780px;
+  aspect-ratio: 16 / 8;
   border-radius: 20px 0 0 20px; /* Rounded left corners, flush right edge */
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-right: none; /* No border on the attached right edge */
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
   position: absolute;
   top: 0;
-  right: 0;
+  right: -50px;
   overflow: hidden;
   transform-origin: right center; /* Hinge along the entire right edge */
 }
@@ -886,7 +887,7 @@
   inset: 0;
   display: flex;
   flex-direction: column;
-  padding: 24px;
+  padding: 24px 74px 24px 24px;
 }
 
 .mock-nav {
@@ -1114,6 +1115,9 @@
     right: auto;
     max-width: 100%;
     aspect-ratio: 16 / 11; /* Make it a bit taller on mobile */
+  }
+  .mock-ui {
+    padding: 24px;
   }
 }
 
