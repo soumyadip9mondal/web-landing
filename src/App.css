@@ -119,7 +119,7 @@
 /* HERO SCROLL ANIMATION */
 /* ============================== */
 .hero-scroll-wrapper {
-    height: 150vh;
+    height: 220vh;
     position: relative;
     width: 100%;
 }
@@ -782,27 +782,62 @@
   padding: 120px 0;
   position: relative;
   z-index: 10;
+  height: auto; /* Let content determine the section height naturally */
 }
 
-.stages-container {
-  max-width: 1200px;
+.stages-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 55%; /* Spans the right side behind the cards */
+  background-color: #161619; /* Lighter background color */
+  z-index: -1;
+  border-left: 1px solid rgba(255, 255, 255, 0.03); /* Subtle separator line */
+}
+
+.stages-split-container {
+  max-width: 1400px;
   margin: 0 auto;
   padding: 0 4vw;
   display: flex;
-  flex-direction: column;
-  gap: 30vh; /* Spacing between stages */
+  gap: 5vw;
+  position: relative;
 }
 
-.stage-row {
+.stages-left-column {
+  flex: 0 0 400px;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 50vh; /* Spacing between text blocks for scrolling room */
+  padding-top: 15vh;
+  padding-bottom: 110vh; /* Extra room so the third text block can fully scroll through */
+}
+
+.stage-text-row {
+  min-height: 35vh;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 5vw;
 }
 
-.stage-left {
+.stages-right-column {
   flex: 1;
-  max-width: 400px;
+  position: sticky;
+  top: 15vh;
+  height: 70vh;
+  align-self: flex-start; /* Required for sticky to work inside flex */
+  margin-right: calc(50% - 50vw); /* Pull to right edge of viewport */
+  display: flex;
+  justify-content: flex-end;
+}
+
+.sticky-cards-container {
+  position: relative;
+  width: 100%;
+  max-width: 750px;
+  height: 100%;
 }
 
 .stage-text-block h2 {
@@ -830,22 +865,19 @@
   font-weight: 600;
 }
 
-.stage-right {
-  flex: 1;
-  display: flex;
-  justify-content: flex-end;
-  position: relative;
-}
-
 .stage-card-wrapper {
   width: 100%;
-  max-width: 600px;
-  aspect-ratio: 16 / 10;
-  border-radius: 20px;
+  max-width: 700px;
+  aspect-ratio: 16 / 9;
+  border-radius: 20px 0 0 20px; /* Rounded left corners, flush right edge */
   border: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: none; /* No border on the attached right edge */
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
-  position: relative;
+  position: absolute;
+  top: 0;
+  right: 0;
   overflow: hidden;
+  transform-origin: right center; /* Hinge along the entire right edge */
 }
 
 /* Mock UI styles */
@@ -906,6 +938,52 @@
   font-weight: 500;
   line-height: 1.2;
   margin-bottom: 30px;
+}
+
+/* Bootstrapped UI specifics */
+.mock-ui-bootstrapped .mock-btn {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.mock-wireframe {
+  display: flex;
+  gap: 20px;
+  width: 80%;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.mock-wire-box {
+  flex: 1;
+  max-width: 100px;
+  aspect-ratio: 1;
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.02);
+  padding: 10px;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.mock-wire-box:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.wire-icon {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.wire-label {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 /* Seed UI specifics */
@@ -1000,15 +1078,218 @@
 
 /* Mobile responsive */
 @media (max-width: 900px) {
-  .stage-row {
+  .stages-section::before {
+    display: none; /* Hide the split background on smaller screens */
+  }
+  .stages-split-container {
     flex-direction: column;
     gap: 40px;
   }
-  .stage-left {
+  .stages-left-column {
+    flex: none;
     max-width: 100%;
+    gap: 40px;
+    padding: 0;
+    text-align: left;
   }
-  .stage-right {
+  .stage-text-row {
+    min-height: auto;
+  }
+  .stages-right-column {
+    position: relative;
+    top: 0;
+    height: auto;
+    margin-right: 0;
     justify-content: center;
+  }
+  .sticky-cards-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    height: auto;
+  }
+  .stage-card-wrapper {
+    position: relative;
+    top: auto;
+    right: auto;
+    max-width: 100%;
+    aspect-ratio: 16 / 11; /* Make it a bit taller on mobile */
   }
 }
 
+/* ============================== */
+/* CTA SECTION */
+/* ============================== */
+.cta-section {
+  width: 100%;
+  background-color: #0d0d10;
+  padding: 160px 24px;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 20;
+}
+
+.cta-container {
+  max-width: 800px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.cta-heading {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.cta-subtext {
+  font-size: 18px;
+  color: #888;
+  line-height: 1.6;
+  max-width: 520px;
+}
+
+.cta-actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.cta-btn {
+  padding: 16px 36px;
+  font-size: 16px;
+}
+
+.btn-outline-cta {
+  color: #fff;
+  text-decoration: none;
+  padding: 16px 36px;
+  border-radius: 100px;
+  font-size: 16px;
+  font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-cta:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ============================== */
+/* FOOTER */
+/* ============================== */
+.site-footer {
+  width: 100%;
+  background-color: #0a0a0d;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 80px 24px 40px;
+  position: relative;
+  z-index: 20;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 60px;
+  gap: 40px;
+}
+
+.footer-brand {
+  flex-shrink: 0;
+}
+
+.footer-links {
+  display: flex;
+  gap: 80px;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-col h4 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.footer-col a {
+  color: #666;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+.footer-col a:hover {
+  color: #fff;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.footer-bottom span {
+  color: #444;
+  font-size: 13px;
+}
+
+.footer-bottom-links {
+  display: flex;
+  gap: 24px;
+}
+
+.footer-bottom-links a {
+  color: #444;
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.2s ease;
+}
+
+.footer-bottom-links a:hover {
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .cta-section {
+    padding: 100px 24px;
+  }
+  .footer-top {
+    flex-direction: column;
+    gap: 40px;
+  }
+  .footer-links {
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+}
